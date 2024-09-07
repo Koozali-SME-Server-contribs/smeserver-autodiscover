@@ -1,0 +1,18 @@
+{
+return "# autodiscover disabled\n" unless $autodiscover{'status'} eq "enabled";
+
+        if ($port eq $httpsPort)
+        {
+	    $OUT .= 'Alias /autodiscover/autodiscover.xml "/var/www/Autodiscover/Autodiscover.php"'."\n";
+	    $OUT .= 'Alias /Autodiscover/Autodiscover.xml "/var/www/Autodiscover/Autodiscover.php"'."\n";
+            $OUT .= 'Alias /AutoDiscover/AutoDiscover.xml "/var/www/Autodiscover/Autodiscover.php"'."\n";
+	    $OUT .= 'Alias /.well-known/autoconfig/mail/config-v1.1.xml "/var/www/Autodiscover/Mozilla.php"'."\n"; 
+        }
+	else
+	{
+            $OUT .= 'RedirectMatch 302 ^/\.well-known/autoconfig/mail/config-v1\.1\.xml(.*|$) https://%{HTTP_HOST}/.well-known/autoconfig/mail/config-v1.1.xml$1 '."\n";
+            $OUT .= 'RedirectMatch 302 ^/(a|A)utodiscover(/.*|$)    https://%{HTTP_HOST}/autodiscover$2 '."\n";
+	}
+
+
+}

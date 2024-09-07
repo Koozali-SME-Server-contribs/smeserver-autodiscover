@@ -1,0 +1,7 @@
+    <emailProvider id="<?php echo $_SERVER['SERVER_NAME']; ?>">
+      <domain><?php echo $_SERVER['SERVER_NAME']; ?></domain>
+      <domain><?php echo "www.".$_SERVER['SERVER_NAME']; ?></domain>
+
+      <displayName><?php echo $_SERVER['SERVER_NAME'] . " Emails"; ?></displayName>
+      <displayShortName><?php echo $_SERVER['SERVER_NAME']; ?></displayShortName>
+

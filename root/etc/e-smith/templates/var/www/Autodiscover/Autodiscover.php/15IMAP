@@ -1,0 +1,16 @@
+{
+return "" unless $imaps{'status'} eq "enabled";
+$OUT=<<'string_ending_delimiter';
+
+      <Protocol>
+        <Type>IMAP</Type>
+        <Server><?php echo $_SERVER['SERVER_NAME']; ?></Server>
+        <Port>993</Port>
+        <SPA>off</SPA>
+        <SSL>on</SSL>
+        <AuthRequired>on</AuthRequired>
+        <?php echo $LoginName; ?>
+
+      </Protocol>
+string_ending_delimiter
+}

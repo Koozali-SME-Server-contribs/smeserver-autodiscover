@@ -1,0 +1,8 @@
+{
+#      <identity>
+#         <!-- needed? -->
+#         <!-- We don't want Verizon setting "Organization: Verizon"
+#                            for its customers -->
+#      </identity>
+$OUT = "";
+}

@@ -1,0 +1,10 @@
+<Directory /var/www/Autodiscover/>
+{
+ $OUT = ( ($autodiscover || "public") eq "public" ) ? "  Require all granted\n  Allow from all\n"   :  "  Require ip $localAccess $externalSSLAccess\n  Allow from all $localAccess $externalSSLAccess\n ";
+}
+  <FilesMatch \.php$>
+       <If "-f %\{SCRIPT_FILENAME\}">
+        SetHandler "proxy:unix:/var/run/php-fpm/php80.sock|fcgi://localhost"
+        </If>
+  </FilesMatch>
+</Directory>

@@ -1,0 +1,4 @@
+    <User>
+      <DisplayName><?php echo $_SERVER['SERVER_NAME'] . " Emails"; ?></DisplayName>
+    </User>
+
